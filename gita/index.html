@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gita Shorts: one verse of the Gita every morning</title>
+<meta name="description" content="Short videos of the Bhagavad Gita, Ramayana and Mahabharata, each linked to its source verse.">
+<meta property="og:title" content="Gita Shorts: one verse of the Gita every morning">
+<meta property="og:description" content="Short videos of the Bhagavad Gita, Ramayana and Mahabharata, each linked to its source verse.">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="icon" type="image/png" href="../assets/gita-favicon.png">
+<link rel="apple-touch-icon" href="../assets/gita-touch.png">
+<style>
+:root{--bg:#FFF8EE;--surface:#F4E8D8;--text:#241F32;--muted:#534660;--accent:#85421C;--link:#85421C;--indigo:#333A5D;--rule:#E6D6C2;
+--saffron:#E9A15B;--radius:16px;--max:1080px;--body-size:17px;
+--body-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--display-font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--display-weight:700;--display-tracking:-.01em;--display-case:none}
+@media (prefers-color-scheme:dark){:root{--bg:#19182A;--surface:#26243A;--text:#FFF6EC;--muted:#D6C8D6;--accent:#FFBD87;--link:#FFBD87;--rule:#34314C;--indigo:#0F0E1C}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--body-size)/1.65 var(--body-font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;background:var(--surface);padding:8px 12px;z-index:9}
+header.top{padding:22px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--display-font);font-weight:var(--display-weight);font-size:1.05rem}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav.mini{display:flex;gap:18px;font-size:.92rem}
+nav.mini a{color:var(--muted);text-decoration:none}
+nav.mini a:hover,nav.mini a[aria-current]{color:var(--text)}
+footer.bottom{margin-top:72px;padding:32px 0 48px;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+footer.bottom .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer.bottom nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer.bottom a{color:var(--muted)}
+.prose{max-width:40rem}
+.prose h1{font-family:var(--display-font);font-weight:var(--display-weight);font-size:clamp(2rem,6vw,2.6rem);line-height:1.15;margin:24px 0 8px;letter-spacing:var(--display-tracking);text-transform:var(--display-case)}
+.prose .meta{color:var(--muted);margin:0 0 32px}
+.prose h2{font-family:var(--display-font);font-weight:var(--display-weight);font-size:1.3rem;line-height:1.3;margin:40px 0 8px;letter-spacing:var(--display-tracking);text-transform:var(--display-case)}
+.prose h3{font-size:1.02rem;margin:24px 0 4px}
+.prose p,.prose li{max-width:65ch}
+.prose ul{padding-left:1.2em}
+.prose li{margin:6px 0}
+.callout{background:var(--surface);border-radius:var(--radius);padding:18px 20px;margin:20px 0}
+.callout p{margin:.4em 0}
+.callout ul{margin:.4em 0}
+.faq details{border-bottom:1px solid var(--rule);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 2px}
+@media (prefers-reduced-motion:no-preference){.fade{animation:fade .5s ease-out both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.hero{position:relative;padding:56px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,161,91,.32),rgba(233,161,91,0));pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero h1{font-family:var(--display-font);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.04;margin:0 0 20px;letter-spacing:-.02em}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:0 0 28px}
+.soon{display:inline-flex;align-items:center;gap:10px;background:var(--indigo);color:#FFF8EE;border-radius:999px;padding:12px 20px;font-weight:600;font-size:.95rem}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--saffron)}
+.verse{background:var(--indigo);color:#FFF8EE;border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(36,31,50,.55);transform:rotate(1.5deg)}
+.verse img{width:72px;height:72px;border-radius:18px;margin-bottom:22px}
+.verse blockquote{margin:0;font-family:var(--display-font);font-size:1.28rem;line-height:1.45}
+.verse cite{display:block;margin-top:16px;font-style:normal;font-size:.85rem;opacity:.75}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:8px 0 24px}
+.cols h2{font-family:var(--display-font);font-size:1.3rem;margin:0 0 6px}
+.cols p{margin:0;color:var(--muted)}
+.cols .n{font-family:var(--display-font);color:var(--accent);font-size:1.1rem;display:block;margin-bottom:8px}
+.band{background:var(--surface);border-radius:var(--radius);padding:36px;margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.band h2{font-family:var(--display-font);font-size:1.5rem;margin:0 0 10px}
+.band p,.band li{color:var(--muted)}
+.band ul{margin:0;padding-left:1.1em}
+@media (max-width:760px){.hero{padding:24px 0 40px}.hero .wrap,.band,.cols{grid-template-columns:1fr}.verse{transform:none}.band{padding:24px}}
+</style>
+</head>
+<body class="gita">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><img src="../assets/gita-icon.jpg" alt="" width="32" height="32">Gita Shorts</a>
+<nav class="mini" aria-label="Legal and support"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a></nav>
+</div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+  <div class="fade">
+    <p class="eyebrow">Bhagavad Gita · Ramayana · Mahabharata</p>
+    <h1>One verse of the Gita, every morning.</h1>
+    <p class="lede">Short videos of the Gita and the great epics, each one linked to the verse it comes from. A few quiet minutes a day, in English.</p>
+    <span class="soon">Coming soon to the App Store</span>
+  </div>
+  <figure class="verse fade" aria-label="Sample verse">
+    <img src="../assets/gita-icon.jpg" alt="Gita Shorts app icon" width="72" height="72">
+    <blockquote>“Thy business is with the action only, never with its fruits.”</blockquote>
+    <cite>Bhagavad Gita 2.47 · Besant and Das translation</cite>
+  </figure>
+</div></section>
+
+<section class="wrap" aria-label="What the app does">
+  <div class="cols">
+    <div><span class="n">i.</span><h2>Watch</h2><p>A vertical feed of short story videos from the Gita, the Ramayana and the Mahabharata.</p></div>
+    <div><span class="n">ii.</span><h2>Read the source</h2><p>One tap from any video to the verse behind it, in a public-domain translation.</p></div>
+    <div><span class="n">iii.</span><h2>Keep the habit</h2><p>A seven-day starter plan, a daily streak and an optional morning reminder with the day’s verse.</p></div>
+  </div>
+
+  <div class="band">
+    <div>
+      <h2>Faithful to the texts</h2>
+      <p>The Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the epics are retold from the public-domain Griffith (Ramayana) and Ganguli (Mahabharata) translations. A community advisor reviews passages before they are published.</p>
+    </div>
+    <div>
+      <h2>Simple, honest pricing</h2>
+      <ul>
+        <li>One passage a day is free.</li>
+        <li>The full feed is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+        <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="bottom"><div class="wrap">
+<span>© 2026 Sheung Ventures Inc.</span>
+<nav aria-label="Legal and support"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a><a href="mailto:support@sheungstudios.com">support@sheungstudios.com</a></nav>
+</div></footer>
+</body>
+</html>
