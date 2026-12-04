@@ -410,7 +410,7 @@ def en_privacy(app):
 <p>Depending on where you live, including the UK, the EEA, Canada and US states such as California, you can ask to access, correct or delete your personal information, object to or restrict its use, or get a copy of it. Email {MAIL}. Because we do not know who you are, we may ask for a purchase receipt from Apple to find your record. You can also complain to your local data protection authority, for example the UK Information Commissioner’s Office.</p>
 
 <h2>Children</h2>
-<p>{n} is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<p>{app.get('children', n + ' is not directed at children under 13, and we do not knowingly collect personal information from them.')}</p>
 
 <h2>Changes</h2>
 <p>If we change this policy, we will update this page and the date above. If a change is significant, we will also tell you in the app.</p>
@@ -434,12 +434,12 @@ def en_terms(app):
 <p>These terms are an agreement between you and {PUB} (“we”, “us”) about your use of the {n} app. By downloading or using the app you agree to them. Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> also applies. If the two conflict, these terms apply to the extent the law allows.</p>
 
 <h2>1. What the app is</h2>
-<p>{n} {app['what']} Source texts come from public-domain translations, which the app names next to each passage. Videos, narration and retellings may be created with the help of AI tools and are reviewed by a person before they are published. Even so, they may contain mistakes. If you spot one, please tell us at {MAIL}.</p>
+<p>{n} {app['what']} Source texts come from public-domain translations, which the app names next to each passage. {app.get('review', 'Videos, narration and retellings may be created with the help of AI tools and are reviewed by a person before they are published. Even so, they may contain mistakes.')} If you spot one, please tell us at {MAIL}.</p>
 <p>{app['advice']}</p>
 
 <h2>2. Free access and subscriptions</h2>
 <ul>
-<li>Without a subscription you can read one passage a day.</li>
+<li>{app.get('free', 'Without a subscription you can read one passage a day.')}</li>
 <li>A subscription unlocks the full {app['unlock']}. We offer an annual plan (US price {p['annual']} a year, with a 3-day free trial for eligible new subscribers) and a weekly plan (US price {p['weekly']} a week). The price in your currency is shown in the app before you confirm.</li>
 <li>Payment is charged to your Apple ID when you confirm the purchase, or when the free trial ends.</li>
 <li>Subscriptions renew automatically at the same price and length unless you turn off auto-renew at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
@@ -498,10 +498,10 @@ def en_support(app):
 <p>Check that notifications for {n} are allowed in iPhone Settings, then Notifications. Reminders are scheduled a set number of days ahead, so opening the app every so often keeps them going.</p></details>
 
 <details><summary>I found a mistake in a passage or video.</summary>
-<p>Thank you. Email us with the passage name and what looks wrong. Every passage is reviewed by a person, and corrections go to the same reviewer.</p></details>
+<p>Thank you. Email us with the passage name and what looks wrong. {app.get('fix', 'Every passage is reviewed by a person, and corrections go to the same reviewer.')}</p></details>
 
-<details><summary>Which translations do you use?</summary>
-<p>{app['sources']} Each passage names its translator in the app.</p></details>
+<details><summary>Which sources do you use?</summary>
+<p>{app['sources']}</p></details>
 
 <details><summary>What data do you collect?</summary>
 <p>Very little. See the <a href="../privacy/">Privacy Policy</a>.</p></details>
@@ -670,6 +670,151 @@ def zh_support(app):
     return page(app, title=f"客服｜{n}", desc=f"{n}客服與常見問題。", body=body, depth=1, current="support/")
 
 
+PARSHA_CSS = """
+:root{--bg:#F7F6F0;--surface:#EDEEE9;--text:#172735;--muted:#425261;--accent:#235285;--link:#235285;--rule:#DCDDD6;
+--radius:14px;--max:1040px;--body-size:17px;
+--body-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--display-font:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--display-weight:400;--display-tracking:0;--display-case:none}
+@media (prefers-color-scheme:dark){:root{--bg:#111A22;--surface:#1B2731;--text:#EEF0EA;--muted:#B9C3CC;--accent:#9CC0E8;--link:#9CC0E8;--rule:#26343F}}
+"""
+
+CHENGYU_CSS = """
+:root{--bg:#FFF4D9;--surface:#FFFFFF;--text:#382317;--muted:#654637;--accent:#A93827;--link:#A93827;--rule:#F0DDB4;--sun:#F6BE73;
+--radius:22px;--max:1060px;--body-size:17px;
+--body-font:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+--display-font:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,"PingFang SC",sans-serif;--display-weight:800;--display-tracking:-.01em;--display-case:none}
+@media (prefers-color-scheme:dark){:root{--bg:#24170F;--surface:#33231A;--text:#FFF1DE;--muted:#E3CDB6;--accent:#FF9C86;--link:#FF9C86;--rule:#4A3427}}
+"""
+
+PARSHA_LANDING_CSS = """
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero h1{font-family:var(--display-font);font-weight:400;font-size:clamp(2.5rem,6.5vw,4.2rem);line-height:1.06;margin:0 0 20px;letter-spacing:-.015em}
+.hero p.lede{font-size:1.18rem;color:var(--muted);max-width:33rem;margin:0 0 28px}
+.soon{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:.95rem}
+.page{background:var(--surface);border-radius:var(--radius);padding:32px 30px;border:1px solid var(--rule)}
+.page .he{font-family:"SBL Hebrew","Taamey Frank CLM","Times New Roman",serif;font-size:2rem;direction:rtl;text-align:right;margin:0 0 14px;line-height:1.4}
+.page .en{font-family:var(--display-font);font-size:1.2rem;line-height:1.5;margin:0}
+.page cite{display:block;margin-top:14px;font-style:normal;font-size:.85rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:48px 0 8px}
+.cols h2{font-family:var(--display-font);font-weight:400;font-size:1.45rem;margin:0 0 6px}
+.cols p{margin:0;color:var(--muted)}
+.note{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.note>div{background:var(--surface);border-radius:var(--radius);padding:28px}
+.note h2{font-family:var(--display-font);font-weight:400;font-size:1.35rem;margin:0 0 8px}
+.note p,.note li{color:var(--muted)}
+.note ul{margin:0;padding-left:1.1em}
+@media (max-width:780px){.hero{padding:24px 0 40px}.hero .wrap,.cols,.note{grid-template-columns:1fr}.page{padding:24px}}
+"""
+
+
+def parsha_landing(app):
+    body = """
+<section class="hero"><div class="wrap">
+  <div class="fade">
+    <p class="eyebrow">The weekly Torah portion</p>
+    <h1>This week’s parsha, a little each day.</h1>
+    <p class="lede">Read the weekly portion in Hebrew and English, one short passage a day, so you reach Shabbat having read it all.</p>
+    <span class="soon">Coming soon to the App Store</span>
+  </div>
+  <figure class="page fade" aria-label="Sample passage">
+    <p class="he" lang="he">בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ</p>
+    <p class="en">In the beginning God created the heaven and the earth.</p>
+    <cite>Genesis 1:1 · JPS 1917 · Westminster Leningrad Codex</cite>
+  </figure>
+</div></section>
+
+<section class="wrap" aria-label="What the app does">
+  <div class="cols">
+    <div><h2>This Week</h2><p>The current portion, split into daily readings. This week’s passage is free for everyone.</p></div>
+    <div><h2>Hebrew and English</h2><p>The Hebrew text beside the 1917 Jewish Publication Society translation.</p></div>
+    <div><h2>A steady habit</h2><p>A short starter plan, a streak and an optional daily reminder.</p></div>
+  </div>
+  <div class="note">
+    <div>
+      <h2>Sources, plainly stated</h2>
+      <p>English from the JPS 1917 translation and Hebrew from the Westminster Leningrad Codex, both public domain. The weekly schedule is adapted from Hebcal.com (CC BY 4.0). Notes go through AI editorial review with sources cited. They are not reviewed or endorsed by a rabbi, so please learn with a teacher for guidance.</p>
+    </div>
+    <div>
+      <h2>Pricing</h2>
+      <ul>
+        <li>This week’s passage and one short passage a day are free.</li>
+        <li>The full library is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+        <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+"""
+    return page(app, title=f"{app['name']}: the weekly Torah portion, a little each day",
+                desc="Read the weekly Torah portion in Hebrew and English, one short passage a day.",
+                body=body, depth=0, extra_css=PARSHA_LANDING_CSS)
+
+
+CHENGYU_LANDING_CSS = """
+.hero{padding:40px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--display-font);font-weight:800;font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.08;margin:0 0 18px}
+.hero h1 span{color:var(--accent)}
+.hero p.lede{font-size:1.18rem;color:var(--muted);max-width:32rem;margin:0 0 26px}
+.soon{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:13px 24px;font-weight:700}
+.story{background:var(--surface);border-radius:28px;padding:28px;box-shadow:0 24px 50px -28px rgba(56,35,23,.45)}
+.story img{width:84px;height:84px;border-radius:20px;margin-bottom:16px}
+.story .zh{font-size:2.2rem;font-weight:700;letter-spacing:.12em;margin:0;line-height:1.3}
+.story .py{color:var(--muted);margin:2px 0 12px;font-size:1rem}
+.story .en{margin:0;font-size:1.05rem}
+.story cite{display:block;margin-top:12px;font-style:normal;font-size:.85rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border-radius:var(--radius);padding:26px}
+.card h2{font-family:var(--display-font);font-weight:800;font-size:1.25rem;margin:0 0 6px}
+.card p{margin:0;color:var(--muted)}
+.price{margin-top:40px;border:2px dashed var(--sun);border-radius:var(--radius);padding:28px}
+.price h2{font-family:var(--display-font);font-weight:800;font-size:1.3rem;margin:0 0 8px}
+.price ul{margin:0;padding-left:1.1em;color:var(--muted)}
+@media (max-width:820px){.hero .wrap,.cards{grid-template-columns:1fr}.hero{padding:20px 0 40px}}
+"""
+
+
+def chengyu_landing(app):
+    body = """
+<section class="hero"><div class="wrap">
+  <div class="fade">
+    <h1>One idiom, one story, <span>every night.</span></h1>
+    <p class="lede">Short Chinese idiom stories to share with your child, in Chinese and English, with pinyin and the classical source behind each one.</p>
+    <span class="soon">Coming soon to the App Store</span>
+  </div>
+  <figure class="story fade" aria-label="Sample story">
+    <img src="../assets/chengyu-icon.jpg" alt="Idiom Tales app icon: a rabbit beside a tree stump" width="84" height="84">
+    <p class="zh" lang="zh-Hans">守株待兔</p>
+    <p class="py">shǒu zhū dài tù</p>
+    <p class="en">Guarding the stump, waiting for a rabbit: hoping for luck instead of working for it.</p>
+    <cite>From Han Feizi</cite>
+  </figure>
+</div></section>
+
+<section class="wrap" aria-label="What the app does">
+  <div class="cards">
+    <div class="card"><h2>Read together</h2><p>A daily story sized for bedtime, made to read side by side with your child.</p></div>
+    <div class="card"><h2>Two languages</h2><p>Simplified and Traditional Chinese, tone-marked pinyin and English on every story.</p></div>
+    <div class="card"><h2>Where it comes from</h2><p>Each idiom shows its classical source. Stories go through AI editorial review with sources cited.</p></div>
+  </div>
+  <div class="price">
+    <h2>For parents: pricing</h2>
+    <ul>
+      <li>The daily story is free.</li>
+      <li>The full library is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+      <li>Purchases are made by the account holder through Apple. Cancel any time in your Apple ID settings.</li>
+    </ul>
+  </div>
+</section>
+"""
+    return page(app, title=f"{app['name']}: Chinese idiom stories for families",
+                desc="Short Chinese idiom stories in Chinese and English, with pinyin and classical sources, to share with your child.",
+                body=body, depth=0, extra_css=CHENGYU_LANDING_CSS)
+
+
+
 # --------------------------------------------------------------------------
 # App definitions
 # --------------------------------------------------------------------------
@@ -685,7 +830,7 @@ APPS = [
         "advice": "The app is for reflection and study. It does not speak for any temple, sampradaya or teacher, and it is not a substitute for guidance from a qualified teacher or for medical, psychological, legal or financial advice.",
         "unlock": "video feed and every passage with its source verse",
         "prices": {"annual": "$49.99", "weekly": "$7.99"},
-        "sources": "The Bhagavad Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the Ramayana and Mahabharata are retold from the public-domain translations by Ralph Griffith and Kisari Mohan Ganguli.",
+        "sources": "The Bhagavad Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the Ramayana and Mahabharata are retold from the public-domain translations by Ralph Griffith and Kisari Mohan Ganguli. Each passage names its translator in the app.",
     },
     {
         "slug": "guanyin", "name": "觀音日課", "lang": "zh-Hant", "t": ZH_T, "css": GUANYIN_CSS, "theme_color": "#F6F2E8",
@@ -698,7 +843,34 @@ APPS = [
         "advice": "The app is for reflection and study. It is not therapy and is not a substitute for medical, psychological, legal or financial advice. If you are struggling, please contact a qualified professional or a local helpline.",
         "unlock": "collection of passages and daily plans",
         "prices": {"annual": "$39.99", "weekly": "$5.99"},
-        "sources": "Readings come from public-domain English translations of Marcus Aurelius, Epictetus, Seneca and the Tao Te Ching (James Legge).",
+        "sources": "Readings come from public-domain English translations of Marcus Aurelius, Epictetus, Seneca and the Tao Te Ching (James Legge). Each passage names its translator in the app.",
+    },
+    {
+        # Placeholder name: change "name" here (and in the app) once King confirms it.
+        "slug": "parsha", "name": "Parsha Daily", "lang": "en", "t": EN_T, "css": PARSHA_CSS, "theme_color": "#F7F6F0",
+        "landing": parsha_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
+        "what": "presents the weekly Torah portion in Hebrew and English as short daily readings.",
+        "review": "Notes and retellings are prepared with the help of AI tools and go through AI editorial review that cites its sources. They are not reviewed or endorsed by a rabbi, teacher or other religious authority, and they may contain mistakes.",
+        "advice": "The app is for study and reflection. It does not speak for any synagogue, movement or rabbi, and it is not a source of halachic rulings. For guidance, please consult a qualified rabbi or teacher.",
+        "free": "Without a subscription you can read this week’s passage and one short passage a day from the library.",
+        "fix": "Corrections go back through the same AI editorial review, and we check the cited source before changing the text.",
+        "unlock": "passage library and plan",
+        "prices": {"annual": "$49.99", "weekly": "$7.99"},
+        "sources": "English from the Jewish Publication Society of America translation (JPS 1917) and Hebrew from the Westminster Leningrad Codex, both public domain. The weekly portion schedule is adapted from Hebcal.com under CC BY 4.0. Each passage names its source in the app.",
+    },
+    {
+        # Placeholder name: change "name" here (and in the app) once King confirms it.
+        "slug": "chengyu", "name": "Idiom Tales 成语故事", "lang": "en", "t": EN_T, "css": CHENGYU_CSS, "theme_color": "#FFF4D9",
+        "landing": chengyu_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
+        "what": "shares short Chinese idiom stories for parents to read with their children, in Chinese and English with pinyin and the classical source.",
+        "review": "Stories are written with the help of AI tools and go through AI editorial review that cites its sources. They are not reviewed or endorsed by a teacher or scholar, and they may contain mistakes.",
+        "advice": "The app is for families to enjoy stories and language together. It is not a formal course or a substitute for a teacher.",
+        "free": "Without a subscription you can read the daily story.",
+        "fix": "Corrections go back through the same AI editorial review, and we check the cited classical source before changing the story.",
+        "unlock": "story library",
+        "prices": {"annual": "$49.99", "weekly": "$7.99"},
+        "children": "Idiom Tales is made for parents to use with their children and is rated 4+. It does not ask for or collect personal information from anyone, children included: there are no accounts, ads, analytics or tracking. Subscriptions are bought by the Apple account holder through Apple, and the app shows parents the price and terms before any purchase. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.",
+        "sources": "Each idiom names its classical source, such as Han Feizi or Zhuangzi. The classical texts are public domain; translations and retellings are written for Idiom Tales.",
     },
 ]
 
