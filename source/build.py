@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static websites for Gita Shorts, 觀音日課 and Daily Stoa.
+"""Build the static websites for Gita Shorts, 觀音日課 and Stoa & Tao.
 
 Usage: python3 build.py            -> writes ./dist
        python3 build.py --strict   -> also fails if site.json still has {{placeholders}}
@@ -339,13 +339,13 @@ def stoa_landing(app):
   </div>
 </section>
 """
-    return page(app, title="Daily Stoa: one Stoic passage every morning",
+    return page(app, title="Stoa & Tao: one Stoic passage every morning",
                 desc="Marcus Aurelius, Epictetus, Seneca and the Tao Te Ching. One short reading a day.",
                 body=body, depth=0, extra_css=STOA_LANDING_CSS)
 
 
 # --------------------------------------------------------------------------
-# English legal pages (Gita Shorts, Daily Stoa)
+# English legal pages (Gita Shorts, Stoa & Tao)
 # --------------------------------------------------------------------------
 
 def en_privacy(app):
@@ -837,7 +837,7 @@ APPS = [
         "landing": guanyin_landing, "privacy": zh_privacy, "terms": zh_terms, "support": zh_support,
     },
     {
-        "slug": "stoa", "name": "Daily Stoa", "lang": "en", "t": EN_T, "css": STOA_CSS, "theme_color": "#151515",
+        "slug": "stoa", "name": "Stoa & Tao", "lang": "en", "t": EN_T, "css": STOA_CSS, "theme_color": "#151515",
         "landing": stoa_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
         "what": "offers short daily readings from Marcus Aurelius, Epictetus, Seneca and the Tao Te Ching.",
         "advice": "The app is for reflection and study. It is not therapy and is not a substitute for medical, psychological, legal or financial advice. If you are struggling, please contact a qualified professional or a local helpline.",
@@ -881,7 +881,7 @@ img{width:44px;height:44px;border-radius:11px}@media (prefers-color-scheme:dark)
 <body><main><h1 style="font-size:1.4rem;font-weight:600">Apps</h1>
 <a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Shorts</a>
 <a href="guanyin/"><img src="assets/guanyin-icon.jpg" alt="">觀音日課</a>
-<a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Daily Stoa</a>
+<a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Stoa & Tao</a>
 <a href="parsha/"><img src="assets/parsha-icon.jpg" alt="">Parsha Daily</a>
 <a href="chengyu/"><img src="assets/chengyu-icon.jpg" alt="">Chengyu Tales 成语故事</a>
 </main></body></html>
