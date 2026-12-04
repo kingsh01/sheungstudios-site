@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static websites for Gita Shorts, 觀音日課 and Daily Stoa.
+"""Build the static websites for Gita Daily, 觀音日課 and Daily Stoa.
 
 Usage: python3 build.py            -> writes ./dist
        python3 build.py --strict   -> also fails if site.json still has {{placeholders}}
@@ -182,7 +182,7 @@ def gita_landing(app):
     <span class="soon">Coming soon to the App Store</span>
   </div>
   <figure class="verse fade" aria-label="Sample verse">
-    <img src="../assets/gita-icon.jpg" alt="Gita Shorts app icon" width="72" height="72">
+    <img src="../assets/gita-icon.jpg" alt="Gita Daily app icon" width="72" height="72">
     <blockquote>“Thy business is with the action only, never with its fruits.”</blockquote>
     <cite>Bhagavad Gita 2.47 · Besant and Das translation</cite>
   </figure>
@@ -211,7 +211,7 @@ def gita_landing(app):
   </div>
 </section>
 """
-    return page(app, title="Gita Shorts: one verse of the Gita every morning",
+    return page(app, title="Gita Daily: one verse of the Gita every morning",
                 desc="Short videos of the Bhagavad Gita, Ramayana and Mahabharata, each linked to its source verse.",
                 body=body, depth=0, extra_css=GITA_LANDING_CSS)
 
@@ -345,7 +345,7 @@ def stoa_landing(app):
 
 
 # --------------------------------------------------------------------------
-# English legal pages (Gita Shorts, Daily Stoa)
+# English legal pages (Gita Daily, Daily Stoa)
 # --------------------------------------------------------------------------
 
 def en_privacy(app):
@@ -785,7 +785,7 @@ def chengyu_landing(app):
     <span class="soon">Coming soon to the App Store</span>
   </div>
   <figure class="story fade" aria-label="Sample story">
-    <img src="../assets/chengyu-icon.jpg" alt="Idiom Tales app icon: a rabbit beside a tree stump" width="84" height="84">
+    <img src="../assets/chengyu-icon.jpg" alt="Chengyu Tales app icon: a rabbit beside a tree stump" width="84" height="84">
     <p class="zh" lang="zh-Hans">守株待兔</p>
     <p class="py">shǒu zhū dài tù</p>
     <p class="en">Guarding the stump, waiting for a rabbit: hoping for luck instead of working for it.</p>
@@ -824,7 +824,7 @@ ZH_T = {"privacy": "隱私權政策", "terms": "使用條款", "support": "客�
 
 APPS = [
     {
-        "slug": "gita", "name": "Gita Shorts", "lang": "en", "t": EN_T, "css": GITA_CSS, "theme_color": "#FFF8EE",
+        "slug": "gita", "name": "Gita Daily", "lang": "en", "t": EN_T, "css": GITA_CSS, "theme_color": "#FFF8EE",
         "landing": gita_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
         "what": "shows short videos and readings from the Bhagavad Gita, the Ramayana and the Mahabharata, each linked to its source verse.",
         "advice": "The app is for reflection and study. It does not speak for any temple, sampradaya or teacher, and it is not a substitute for guidance from a qualified teacher or for medical, psychological, legal or financial advice.",
@@ -846,7 +846,6 @@ APPS = [
         "sources": "Readings come from public-domain English translations of Marcus Aurelius, Epictetus, Seneca and the Tao Te Ching (James Legge). Each passage names its translator in the app.",
     },
     {
-        # Placeholder name: change "name" here (and in the app) once King confirms it.
         "slug": "parsha", "name": "Parsha Daily", "lang": "en", "t": EN_T, "css": PARSHA_CSS, "theme_color": "#F7F6F0",
         "landing": parsha_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
         "what": "presents the weekly Torah portion in Hebrew and English as short daily readings.",
@@ -859,8 +858,7 @@ APPS = [
         "sources": "English from the Jewish Publication Society of America translation (JPS 1917) and Hebrew from the Westminster Leningrad Codex, both public domain. The weekly portion schedule is adapted from Hebcal.com under CC BY 4.0. Each passage names its source in the app.",
     },
     {
-        # Placeholder name: change "name" here (and in the app) once King confirms it.
-        "slug": "chengyu", "name": "Idiom Tales 成语故事", "lang": "en", "t": EN_T, "css": CHENGYU_CSS, "theme_color": "#FFF4D9",
+        "slug": "chengyu", "name": "Chengyu Tales 成语故事", "lang": "en", "t": EN_T, "css": CHENGYU_CSS, "theme_color": "#FFF4D9",
         "landing": chengyu_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
         "what": "shares short Chinese idiom stories for parents to read with their children, in Chinese and English with pinyin and the classical source.",
         "review": "Stories are written with the help of AI tools and go through AI editorial review that cites its sources. They are not reviewed or endorsed by a teacher or scholar, and they may contain mistakes.",
@@ -869,8 +867,8 @@ APPS = [
         "fix": "Corrections go back through the same AI editorial review, and we check the cited classical source before changing the story.",
         "unlock": "story library",
         "prices": {"annual": "$49.99", "weekly": "$7.99"},
-        "children": "Idiom Tales is made for parents to use with their children and is rated 4+. It does not ask for or collect personal information from anyone, children included: there are no accounts, ads, analytics or tracking. Subscriptions are bought by the Apple account holder through Apple, and the app shows parents the price and terms before any purchase. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.",
-        "sources": "Each idiom names its classical source, such as Han Feizi or Zhuangzi. The classical texts are public domain; translations and retellings are written for Idiom Tales.",
+        "children": "Chengyu Tales is made for parents to use with their children and is rated 4+. It does not ask for or collect personal information from anyone, children included: there are no accounts, ads, analytics or tracking. Subscriptions are bought by the Apple account holder through Apple, and the app shows parents the price and terms before any purchase. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.",
+        "sources": "Each idiom names its classical source, such as Han Feizi or Zhuangzi. The classical texts are public domain; translations and retellings are written for Chengyu Tales.",
     },
 ]
 
@@ -881,9 +879,11 @@ INDEX = """<!doctype html>
 main{max-width:34rem;margin:0 auto;padding:64px 20px}a{display:flex;align-items:center;gap:14px;padding:14px 0;color:inherit;text-decoration:none;border-bottom:1px solid #E6E1D8}
 img{width:44px;height:44px;border-radius:11px}@media (prefers-color-scheme:dark){body{background:#151515;color:#F4EEE5}a{border-color:#2F2C28}}</style></head>
 <body><main><h1 style="font-size:1.4rem;font-weight:600">Apps</h1>
-<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Shorts</a>
+<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Daily</a>
 <a href="guanyin/"><img src="assets/guanyin-icon.jpg" alt="">觀音日課</a>
 <a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Daily Stoa</a>
+<a href="parsha/"><img src="assets/parsha-icon.jpg" alt="">Parsha Daily</a>
+<a href="chengyu/"><img src="assets/chengyu-icon.jpg" alt="">Chengyu Tales 成语故事</a>
 </main></body></html>
 """
 
