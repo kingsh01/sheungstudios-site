@@ -1,6 +1,6 @@
 # App websites
 
-Static sites for Gita Daily, 觀音日課 and Daily Stoa: a landing page plus the Privacy Policy, Terms of Use and Support pages the App Store and the apps need.
+Static sites for Gita Shorts, 觀音日課 and Daily Stoa: a landing page plus the Privacy Policy, Terms of Use and Support pages the App Store and the apps need.
 
 ## Build
 1. Fill in `site.json` (publisher name as shown on the App Store, public contact email).
@@ -11,7 +11,7 @@ All links are relative, so the same `dist/` works at a domain root or any sub-pa
 ## URLs (domain: sheungstudios.com)
 | App | Landing (Marketing URL) | Privacy Policy URL | Terms of Use URL | Support URL |
 |---|---|---|---|---|
-| Gita Daily | https://sheungstudios.com/gita/ | https://sheungstudios.com/gita/privacy/ | https://sheungstudios.com/gita/terms/ | https://sheungstudios.com/gita/support/ |
+| Gita Shorts | https://sheungstudios.com/gita/ | https://sheungstudios.com/gita/privacy/ | https://sheungstudios.com/gita/terms/ | https://sheungstudios.com/gita/support/ |
 | 觀音日課 | https://sheungstudios.com/guanyin/ | https://sheungstudios.com/guanyin/privacy/ | https://sheungstudios.com/guanyin/terms/ | https://sheungstudios.com/guanyin/support/ |
 | Daily Stoa | https://sheungstudios.com/stoa/ | https://sheungstudios.com/stoa/privacy/ | https://sheungstudios.com/stoa/terms/ | https://sheungstudios.com/stoa/support/ |
 

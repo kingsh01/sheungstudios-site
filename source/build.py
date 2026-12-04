@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static websites for Gita Daily, 觀音日課 and Daily Stoa.
+"""Build the static websites for Gita Shorts, 觀音日課 and Daily Stoa.
 
 Usage: python3 build.py            -> writes ./dist
        python3 build.py --strict   -> also fails if site.json still has {{placeholders}}
@@ -182,7 +182,7 @@ def gita_landing(app):
     <span class="soon">Coming soon to the App Store</span>
   </div>
   <figure class="verse fade" aria-label="Sample verse">
-    <img src="../assets/gita-icon.jpg" alt="Gita Daily app icon" width="72" height="72">
+    <img src="../assets/gita-icon.jpg" alt="Gita Shorts app icon" width="72" height="72">
     <blockquote>“Thy business is with the action only, never with its fruits.”</blockquote>
     <cite>Bhagavad Gita 2.47 · Besant and Das translation</cite>
   </figure>
@@ -211,7 +211,7 @@ def gita_landing(app):
   </div>
 </section>
 """
-    return page(app, title="Gita Daily: one verse of the Gita every morning",
+    return page(app, title="Gita Shorts: one verse of the Gita every morning",
                 desc="Short videos of the Bhagavad Gita, Ramayana and Mahabharata, each linked to its source verse.",
                 body=body, depth=0, extra_css=GITA_LANDING_CSS)
 
@@ -345,7 +345,7 @@ def stoa_landing(app):
 
 
 # --------------------------------------------------------------------------
-# English legal pages (Gita Daily, Daily Stoa)
+# English legal pages (Gita Shorts, Daily Stoa)
 # --------------------------------------------------------------------------
 
 def en_privacy(app):
@@ -824,7 +824,7 @@ ZH_T = {"privacy": "隱私權政策", "terms": "使用條款", "support": "客�
 
 APPS = [
     {
-        "slug": "gita", "name": "Gita Daily", "lang": "en", "t": EN_T, "css": GITA_CSS, "theme_color": "#FFF8EE",
+        "slug": "gita", "name": "Gita Shorts", "lang": "en", "t": EN_T, "css": GITA_CSS, "theme_color": "#FFF8EE",
         "landing": gita_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
         "what": "shows short videos and readings from the Bhagavad Gita, the Ramayana and the Mahabharata, each linked to its source verse.",
         "advice": "The app is for reflection and study. It does not speak for any temple, sampradaya or teacher, and it is not a substitute for guidance from a qualified teacher or for medical, psychological, legal or financial advice.",
@@ -879,7 +879,7 @@ INDEX = """<!doctype html>
 main{max-width:34rem;margin:0 auto;padding:64px 20px}a{display:flex;align-items:center;gap:14px;padding:14px 0;color:inherit;text-decoration:none;border-bottom:1px solid #E6E1D8}
 img{width:44px;height:44px;border-radius:11px}@media (prefers-color-scheme:dark){body{background:#151515;color:#F4EEE5}a{border-color:#2F2C28}}</style></head>
 <body><main><h1 style="font-size:1.4rem;font-weight:600">Apps</h1>
-<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Daily</a>
+<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Shorts</a>
 <a href="guanyin/"><img src="assets/guanyin-icon.jpg" alt="">觀音日課</a>
 <a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Daily Stoa</a>
 <a href="parsha/"><img src="assets/parsha-icon.jpg" alt="">Parsha Daily</a>
