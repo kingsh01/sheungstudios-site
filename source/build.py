@@ -198,7 +198,7 @@ def gita_landing(app):
   <div class="band">
     <div>
       <h2>Faithful to the texts</h2>
-      <p>The Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the epics are retold from the public-domain Griffith (Ramayana) and Ganguli (Mahabharata) translations. A community advisor reviews passages before they are published.</p>
+      <p>The Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the epics are retold from the public-domain Griffith (Ramayana) and Ganguli (Mahabharata) translations. Passages go through AI editorial review that checks them against credible sources and cites them.</p>
     </div>
     <div>
       <h2>Simple, honest pricing</h2>
@@ -434,7 +434,7 @@ def en_terms(app):
 <p>These terms are an agreement between you and {PUB} (“we”, “us”) about your use of the {n} app. By downloading or using the app you agree to them. Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> also applies. If the two conflict, these terms apply to the extent the law allows.</p>
 
 <h2>1. What the app is</h2>
-<p>{n} {app['what']} Source texts come from public-domain translations, which the app names next to each passage. {app.get('review', 'Videos, narration and retellings may be created with the help of AI tools and are reviewed by a person before they are published. Even so, they may contain mistakes.')} If you spot one, please tell us at {MAIL}.</p>
+<p>{n} {app['what']} Source texts come from public-domain translations, which the app names next to each passage. {app.get('review', 'Videos and retellings are made with the help of AI tools and go through AI editorial review that checks them against credible sources and cites them. They are not reviewed or endorsed by a teacher or religious authority, and they may contain mistakes.')} If you spot one, please tell us at {MAIL}.</p>
 <p>{app['advice']}</p>
 
 <h2>2. Free access and subscriptions</h2>
@@ -498,7 +498,7 @@ def en_support(app):
 <p>Check that notifications for {n} are allowed in iPhone Settings, then Notifications. Reminders are scheduled a set number of days ahead, so opening the app every so often keeps them going.</p></details>
 
 <details><summary>I found a mistake in a passage or video.</summary>
-<p>Thank you. Email us with the passage name and what looks wrong. {app.get('fix', 'Every passage is reviewed by a person, and corrections go to the same reviewer.')}</p></details>
+<p>Thank you. Email us with the passage name and what looks wrong. {app.get('fix', 'We check the cited source before correcting the text.')}</p></details>
 
 <details><summary>Which sources do you use?</summary>
 <p>{app['sources']}</p></details>
