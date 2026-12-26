@@ -176,21 +176,21 @@ def gita_landing(app):
     body = f"""
 <section class="hero"><div class="wrap">
   <div class="fade">
-    <p class="eyebrow">Bhagavad Gita · Ramayana · Mahabharata</p>
+    <p class="eyebrow">Bhagavad Gita</p>
     <h1>One verse of the Gita, every morning.</h1>
-    <p class="lede">Short videos of the Gita and the great epics, each one linked to the verse it comes from. A few quiet minutes a day, in English.</p>
+    <p class="lede">Short narrated videos of verses from the Bhagavad Gita, each one linked to the verse it comes from. A few quiet minutes a day, in English.</p>
     <span class="soon">Coming soon to the App Store</span>
   </div>
   <figure class="verse fade" aria-label="Sample verse">
     <img src="../assets/gita-icon.jpg" alt="Gita Shorts app icon" width="72" height="72">
-    <blockquote>“Thy business is with the action only, never with its fruits.”</blockquote>
-    <cite>Bhagavad Gita 2.47 · Besant and Das translation</cite>
+    <blockquote>“Your business is with action alone; not by any means with fruit.”</blockquote>
+    <cite>Bhagavad Gita 2.47 · Telang translation</cite>
   </figure>
 </div></section>
 
 <section class="wrap" aria-label="What the app does">
   <div class="cols">
-    <div><span class="n">i.</span><h2>Watch</h2><p>A vertical feed of short story videos from the Gita, the Ramayana and the Mahabharata.</p></div>
+    <div><span class="n">i.</span><h2>Watch</h2><p>A vertical feed of short narrated videos, one Gita verse each. The videos and narration are AI-generated.</p></div>
     <div><span class="n">ii.</span><h2>Read the source</h2><p>One tap from any video to the verse behind it, in a public-domain translation.</p></div>
     <div><span class="n">iii.</span><h2>Keep the habit</h2><p>A seven-day starter plan, a daily streak and an optional morning reminder with the day’s verse.</p></div>
   </div>
@@ -198,13 +198,13 @@ def gita_landing(app):
   <div class="band">
     <div>
       <h2>Faithful to the texts</h2>
-      <p>The Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the epics are retold from the public-domain Griffith (Ramayana) and Ganguli (Mahabharata) translations. Passages go through AI editorial review that checks them against credible sources and cites them.</p>
+      <p>The verses follow Kashinath Trimbak Telang’s 1882 English translation, which is in the public domain. Passages go through AI editorial review that checks them against credible sources and cites them. They have not been reviewed by a human teacher or scholar.</p>
     </div>
     <div>
       <h2>Simple, honest pricing</h2>
       <ul>
         <li>One passage a day is free.</li>
-        <li>The full feed is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+        <li>The full feed is $49.99 a year after a 7-day free trial, or $7.99 a week.</li>
         <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
       </ul>
     </div>
@@ -212,7 +212,7 @@ def gita_landing(app):
 </section>
 """
     return page(app, title="Gita Shorts: one verse of the Gita every morning",
-                desc="Short videos of the Bhagavad Gita, Ramayana and Mahabharata, each linked to its source verse.",
+                desc="Short narrated videos of verses from the Bhagavad Gita, each linked to its source verse.",
                 body=body, depth=0, extra_css=GITA_LANDING_CSS)
 
 
@@ -440,7 +440,7 @@ def en_terms(app):
 <h2>2. Free access and subscriptions</h2>
 <ul>
 <li>{app.get('free', 'Without a subscription you can read one passage a day.')}</li>
-<li>A subscription unlocks the full {app['unlock']}. We offer an annual plan (US price {p['annual']} a year, with a 3-day free trial for eligible new subscribers) and a weekly plan (US price {p['weekly']} a week). The price in your currency is shown in the app before you confirm.</li>
+<li>A subscription unlocks the full {app['unlock']}. We offer an annual plan (US price {p['annual']} a year, with a {app.get('trial', '3-day')} free trial for eligible new subscribers) and a weekly plan (US price {p['weekly']} a week). The price in your currency is shown in the app before you confirm.</li>
 <li>Payment is charged to your Apple ID when you confirm the purchase, or when the free trial ends.</li>
 <li>Subscriptions renew automatically at the same price and length unless you turn off auto-renew at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
 <li>You can manage or cancel your subscription in iPhone Settings, then your name, then Subscriptions. Deleting the app does not cancel it.</li>
@@ -826,11 +826,11 @@ APPS = [
     {
         "slug": "gita", "name": "Gita Shorts", "lang": "en", "t": EN_T, "css": GITA_CSS, "theme_color": "#FFF8EE",
         "landing": gita_landing, "privacy": en_privacy, "terms": en_terms, "support": en_support,
-        "what": "shows short videos and readings from the Bhagavad Gita, the Ramayana and the Mahabharata, each linked to its source verse.",
+        "what": "shows short narrated videos and readings of verses from the Bhagavad Gita, each linked to its source verse.",
         "advice": "The app is for reflection and study. It does not speak for any temple, sampradaya or teacher, and it is not a substitute for guidance from a qualified teacher or for medical, psychological, legal or financial advice.",
         "unlock": "video feed and every passage with its source verse",
-        "prices": {"annual": "$49.99", "weekly": "$7.99"},
-        "sources": "The Bhagavad Gita follows the 1905 prose translation by Annie Besant and Bhagavan Das. Stories from the Ramayana and Mahabharata are retold from the public-domain translations by Ralph Griffith and Kisari Mohan Ganguli. Each passage names its translator in the app.",
+        "prices": {"annual": "$49.99", "weekly": "$7.99"}, "trial": "7-day",
+        "sources": "The Bhagavad Gita verses follow the 1882 English translation by Kashinath Trimbak Telang, published in The Sacred Books of the East and in the public domain. Each passage names its translator in the app.",
     },
     {
         "slug": "guanyin", "name": "觀音日課", "lang": "zh-Hant", "t": ZH_T, "css": GUANYIN_CSS, "theme_color": "#F6F2E8",
