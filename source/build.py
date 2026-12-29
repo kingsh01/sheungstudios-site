@@ -440,7 +440,7 @@ def en_terms(app):
 <h2>2. Free access and subscriptions</h2>
 <ul>
 <li>{app.get('free', 'Without a subscription you can read one passage a day.')}</li>
-<li>A subscription unlocks the full {app['unlock']}. We offer an annual plan (US price {p['annual']} a year, with a {app.get('trial', '3-day')} free trial for eligible new subscribers) and a weekly plan (US price {p['weekly']} a week). The price in your currency is shown in the app before you confirm.</li>
+<li>A subscription unlocks the full {app['unlock']}. We offer an annual plan (US price {p['annual']} a year, with a {app.get('trial', '3-day')} free trial for eligible new subscribers) and {'a monthly plan (US price ' + p['monthly'] + ' a month)' if 'monthly' in p else 'a weekly plan (US price ' + p['weekly'] + ' a week)'}. The price in your currency is shown in the app before you confirm.</li>
 <li>Payment is charged to your Apple ID when you confirm the purchase, or when the free trial ends.</li>
 <li>Subscriptions renew automatically at the same price and length unless you turn off auto-renew at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
 <li>You can manage or cancel your subscription in iPhone Settings, then your name, then Subscriptions. Deleting the app does not cancel it.</li>
@@ -866,7 +866,7 @@ APPS = [
         "free": "Without a subscription you can read the daily story.",
         "fix": "Corrections go back through the same AI editorial review, and we check the cited classical source before changing the story.",
         "unlock": "story library",
-        "prices": {"annual": "$49.99", "weekly": "$7.99"},
+        "prices": {"annual": "$49.99", "monthly": "$7.99"}, "trial": "7-day",
         "children": "Chengyu Tales is made for parents to use with their children and is rated 4+. It does not ask for or collect personal information from anyone, children included: there are no accounts, ads, analytics or tracking. Subscriptions are bought by the Apple account holder through Apple, and the app shows parents the price and terms before any purchase. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.",
         "sources": "Each idiom names its classical source, such as Han Feizi or Zhuangzi. The classical texts are public domain; translations and retellings are written for Chengyu Tales.",
     },
