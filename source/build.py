@@ -803,7 +803,7 @@ def chengyu_landing(app):
     <h2>For parents: pricing</h2>
     <ul>
       <li>The daily story is free.</li>
-      <li>The full library is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+      <li>The full library is $49.99 a year after a 7-day free trial, or $7.99 a month.</li>
       <li>Purchases are made by the account holder through Apple. Cancel any time in your Apple ID settings.</li>
     </ul>
   </div>
