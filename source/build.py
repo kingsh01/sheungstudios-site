@@ -740,7 +740,7 @@ def parsha_landing(app):
       <h2>Pricing</h2>
       <ul>
         <li>This week’s passage and one short passage a day are free.</li>
-        <li>The full library is $49.99 a year after a 3-day free trial, or $7.99 a week.</li>
+        <li>The full library is $49.99 a year after a 7-day free trial, or $7.99 a week.</li>
         <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
       </ul>
     </div>
@@ -854,7 +854,7 @@ APPS = [
         "free": "Without a subscription you can read this week’s passage and one short passage a day from the library.",
         "fix": "Corrections go back through the same AI editorial review, and we check the cited source before changing the text.",
         "unlock": "passage library and plan",
-        "prices": {"annual": "$49.99", "weekly": "$7.99"},
+        "prices": {"annual": "$49.99", "weekly": "$7.99"}, "trial": "7-day",
         "sources": "English from the Jewish Publication Society of America translation (JPS 1917) and Hebrew from the Westminster Leningrad Codex, both public domain. The weekly portion schedule is adapted from Hebcal.com under CC BY 4.0. Each passage names its source in the app.",
     },
     {
