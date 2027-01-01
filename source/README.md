@@ -20,6 +20,6 @@ In the apps these go into `legal.termsURL`, `legal.privacyURL`, `legal.supportUR
 ## What the policies assume (check before changing the apps)
 - No accounts, no analytics, ads or attribution SDKs, no IDFA. RevenueCat is the only third-party SDK (anonymous app user ID, `deviceIdentifierCollectionMode: .manualOnly`).
 - Quiz answers, plan, streak and reminder time stay on device; reminders are local notifications.
-- Prices: Gita $49.99/yr (3-day trial) or $7.99/wk; Stoa & Tao $39.99/yr (3-day trial) or $5.99/wk; 觀音日課 NT$1,490/yr (3-day trial) or NT$150/wk.
+- Prices: Gita $39.99/yr (7-day trial) or $7.99/mo; Parsha Daily and Chengyu Tales $49.99/yr (7-day trial) or $7.99/mo; Stoa & Tao $39.99/yr (3-day trial) or $5.99/wk; 觀音日課 NT$1,490/yr (3-day trial) or NT$150/wk.
 
 If any of this changes (an analytics SDK, accounts, push notifications, new prices), update the pages before shipping.

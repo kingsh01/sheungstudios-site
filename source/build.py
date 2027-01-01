@@ -204,7 +204,7 @@ def gita_landing(app):
       <h2>Simple, honest pricing</h2>
       <ul>
         <li>One passage a day is free.</li>
-        <li>The full feed is $49.99 a year after a 7-day free trial, or $7.99 a week.</li>
+        <li>The full feed is $39.99 a year after a 7-day free trial, or $7.99 a month.</li>
         <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
       </ul>
     </div>
@@ -740,7 +740,7 @@ def parsha_landing(app):
       <h2>Pricing</h2>
       <ul>
         <li>This week’s passage and one short passage a day are free.</li>
-        <li>The full library is $49.99 a year after a 7-day free trial, or $7.99 a week.</li>
+        <li>The full library is $49.99 a year after a 7-day free trial, or $7.99 a month.</li>
         <li>Cancel any time in your Apple ID settings. Prices in your country are shown before you subscribe.</li>
       </ul>
     </div>
@@ -829,7 +829,7 @@ APPS = [
         "what": "shows short narrated videos and readings of verses from the Bhagavad Gita, each linked to its source verse.",
         "advice": "The app is for reflection and study. It does not speak for any temple, sampradaya or teacher, and it is not a substitute for guidance from a qualified teacher or for medical, psychological, legal or financial advice.",
         "unlock": "video feed and every passage with its source verse",
-        "prices": {"annual": "$49.99", "weekly": "$7.99"}, "trial": "7-day",
+        "prices": {"annual": "$39.99", "monthly": "$7.99"}, "trial": "7-day",
         "sources": "The Bhagavad Gita verses follow the 1882 English translation by Kashinath Trimbak Telang, published in The Sacred Books of the East and in the public domain. Each passage names its translator in the app.",
     },
     {
@@ -854,7 +854,7 @@ APPS = [
         "free": "Without a subscription you can read this week’s passage and one short passage a day from the library.",
         "fix": "Corrections go back through the same AI editorial review, and we check the cited source before changing the text.",
         "unlock": "passage library and plan",
-        "prices": {"annual": "$49.99", "weekly": "$7.99"}, "trial": "7-day",
+        "prices": {"annual": "$49.99", "monthly": "$7.99"}, "trial": "7-day",
         "sources": "English from the Jewish Publication Society of America translation (JPS 1917) and Hebrew from the Westminster Leningrad Codex, both public domain. The weekly portion schedule is adapted from Hebcal.com under CC BY 4.0. Each passage names its source in the app.",
     },
     {
