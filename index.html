@@ -1,13 +1,181 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apps</title><meta name="robots" content="noindex">
-<style>body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FAF8F4;color:#1E1C1A}
-main{max-width:34rem;margin:0 auto;padding:64px 20px}a{display:flex;align-items:center;gap:14px;padding:14px 0;color:inherit;text-decoration:none;border-bottom:1px solid #E6E1D8}
-img{width:44px;height:44px;border-radius:11px}@media (prefers-color-scheme:dark){body{background:#151515;color:#F4EEE5}a{border-color:#2F2C28}}</style></head>
-<body><main><h1 style="font-size:1.4rem;font-weight:600">Apps</h1>
-<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Shorts</a>
-<a href="guanyin/"><img src="assets/guanyin-icon.jpg" alt="">觀音日課</a>
-<a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Stoa & Tao</a>
-<a href="parsha/"><img src="assets/parsha-icon.jpg" alt="">Parsha Daily</a>
-<a href="chengyu/"><img src="assets/chengyu-icon.jpg" alt="">Chengyu Tales 成语故事</a>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheung Studios</title>
+<meta name="description" content="iPhone apps for the Gita, the Torah, the Gospels, Buddhist sutras, the Stoics and Chinese idioms. Something short to read, hear or watch every day.">
+<link rel="canonical" href="https://sheungstudios.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sheungstudios.com/">
+<meta property="og:title" content="Sheung Studios">
+<meta property="og:description" content="iPhone apps for the Gita, the Torah, the Gospels, Buddhist sutras, the Stoics and Chinese idioms. Something short to read, hear or watch every day.">
+<meta property="og:image" content="https://sheungstudios.com/assets/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F5F4">
+<link rel="icon" type="image/svg+xml" href="assets/home/favicon.svg">
+<link rel="apple-touch-icon" href="assets/home/touch.png">
+<link rel="preload" href="assets/home/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/home/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(assets/home/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F3F5F4;--ink:#14211F;--pine:#173B34;--muted:#52605C;--rule:#D3DAD7;--accent:#1E7A66;
+--gap:clamp(72px,9vw,128px);--ease:cubic-bezier(.16,1,.3,1);
+--sans:"Hanken Grotesk","PingFang TC","Noto Sans TC",system-ui,sans-serif;--display:"Bricolage Grotesque","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.name{font-family:var(--display);font-weight:600}
+h2{font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a.t{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--pine);color:#fff}
+.w{width:100%;max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:12px 16px;z-index:9}
+.mark{width:26px;height:26px;flex:none}
+.top{padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:21px}
+.brand .mark{color:var(--pine)}
+.top nav{display:flex;gap:32px;font-size:17px}
+.top nav a{text-decoration:none}
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 64px}
+h1{flex:1 1 560px;max-width:800px;font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.hero p{flex:0 1 380px;font-size:20px;line-height:1.45}
+.strip{display:flex;gap:4px;height:600px;overflow:hidden}
+.fold{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;background:var(--pine);overflow:hidden;cursor:pointer;transition:flex-grow .55s var(--ease)}
+.fold[aria-pressed=true]{flex-grow:3.4}
+.fold:focus-visible{outline:3px solid #fff;outline-offset:-7px;box-shadow:inset 0 0 0 4px var(--ink)}
+.fold .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fold .ic{position:absolute;left:50%;bottom:20px;width:52px;height:52px;transform:translateX(-50%);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s}
+.fold[aria-pressed=true] .ic{opacity:0}
+.cur{padding-top:24px;min-height:92px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 40px}
+.cur .name{font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.cur .line{flex:1 1 420px;font-size:19px}
+.cur a{font-weight:600}
+.cur [hidden]{display:none}
+.apps{padding-top:var(--gap)}
+.apps>p{margin:12px 0 40px;max-width:620px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;padding:28px 0;border-top:1px solid var(--rule)}
+.id{display:flex;align-items:center;gap:20px;flex:1 1 300px}
+.id img{width:72px;height:72px;border-radius:16px;flex:none}
+.id h3{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.id h3 span{white-space:nowrap}
+.id p{margin-top:6px;font-size:16px;color:var(--muted)}
+.row>.line{flex:1.3 1 320px;font-size:19px;line-height:1.45}
+.more{flex:1 1 250px;font-size:16px}
+.more div{display:flex;gap:20px}
+strong{font-weight:600}
+.inside{margin-top:var(--gap);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:4px}
+.inside>div{height:760px;overflow:hidden;color:#fff;padding:clamp(40px,5vw,72px) 24px 0;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.inside .a{background:#1F5D58}.inside .b{background:#1C3A66}
+.inside h2{max-width:440px;margin-bottom:10px;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.02em}
+.inside img{width:330px;max-width:86%;height:auto;border-radius:44px;border:8px solid #0F1514;flex:none}
+.made{padding-top:var(--gap);display:flex;flex-wrap:wrap;gap:48px 72px}
+.made figure{flex:1 1 340px;max-width:480px}
+.made figure img{width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 0}
+.made figcaption{margin-top:20px;font-size:17px}
+.made figcaption span{color:var(--muted)}
+.made>div{flex:1.3 1 400px;min-width:0}
+.made h3{margin:28px 0 6px;font-size:21px;font-weight:600;line-height:1.35}
+.made h2+h3{margin-top:32px}
+.made>div p{max-width:560px}
+footer{margin-top:var(--gap);background:var(--pine);color:#E4EDEA;padding:72px 0 40px;font-size:16px}
+footer a:hover{color:#fff}
+.help{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;padding-bottom:56px}
+.help h2,.help a{color:#fff}.help a{font-size:20px}
+.legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:32px 24px}
+.legal div{display:flex;flex-direction:column;align-items:flex-start}
+.legal h3{margin:0 0 4px;font-size:17px;font-weight:600;color:#fff}
+.legal a{color:#C5D6D0}
+.end{padding-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+.end .brand,.end .mark{color:#fff}.end .brand{font-size:19px}
+@media (hover:hover){.top a:hover,main a:hover{color:var(--accent)}.fold .art{transition:transform .9s var(--ease)}.fold:hover .art{transform:scale(1.03)}}
+@media (max-width:700px){.strip{height:420px}.fold .ic{width:32px;height:32px;border-radius:8px;bottom:12px}.top nav{gap:16px}.made>div{flex-basis:100%}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.fold,.fold .art,.fold .ic{transition:none}.fold:hover .art{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="w top"><a class="brand" href="./"><svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M1 6.5 8 3v17l-7 3.5zM9.5 3l7 3.5v17l-7-3.5zM18 6.5 25 3v17l-7 3.5z"/></svg>Sheung Studios</a>
+<nav aria-label="Main"><a class="t" href="#apps">Apps</a><a class="t" href="#made">How they’re made</a><a class="t" href="#support">Support</a></nav></header>
+<main id="main">
+<section class="w hero"><h1>Old texts, a few minutes a day</h1>
+<p>We make iPhone apps for the Gita, the Torah, the Gospels, Buddhist sutras, the Stoics and Chinese idioms. Each one gives you something short to read, hear or watch every day.</p></section>
+<section aria-label="Our apps"><div class="strip">
+<button type="button" class="fold" aria-pressed="true" aria-label="Gita Shorts"><img class="art" src="assets/home/gita.webp" srcset="assets/home/gita-s.webp 480w, assets/home/gita.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:46% 30%"><img class="ic" src="assets/gita-icon.jpg" alt="" width="52" height="52"></button>
+<button type="button" class="fold" aria-pressed="false" aria-label="Parsha Daily"><img class="art" src="assets/home/parsha.webp" srcset="assets/home/parsha-s.webp 480w, assets/home/parsha.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:50% 20%"><img class="ic" src="assets/parsha-icon.jpg" alt="" width="52" height="52"></button>
+<button type="button" class="fold" aria-pressed="false" aria-label="Chengyu Tales"><img class="art" src="assets/home/chengyu.webp" srcset="assets/home/chengyu-s.webp 480w, assets/home/chengyu.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:52% 30%"><img class="ic" src="assets/chengyu-icon.jpg" alt="" width="52" height="52"></button>
+<button type="button" class="fold" aria-pressed="false" aria-label="Gospel Shorts"><img class="art" src="assets/home/gospel.webp" srcset="assets/home/gospel-s.webp 480w, assets/home/gospel.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:40% 20%"><img class="ic" src="assets/gospel-icon.jpg" alt="" width="52" height="52"></button>
+<button type="button" class="fold" aria-pressed="false" aria-label="觀音日課" lang="zh-Hant"><img class="art" src="assets/home/guanyin.webp" srcset="assets/home/guanyin-s.webp 480w, assets/home/guanyin.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:92% 30%"><img class="ic" src="assets/guanyin-icon.jpg" alt="" width="52" height="52"></button>
+<button type="button" class="fold" aria-pressed="false" aria-label="Stoa &amp; Tao"><img class="art" src="assets/home/stoa.webp" srcset="assets/home/stoa-s.webp 480w, assets/home/stoa.webp 810w" sizes="(max-width:700px) 60vw, 50vw" alt="" width="810" height="1440" style="object-position:45% 30%"><img class="ic" src="assets/stoa-icon.jpg" alt="" width="52" height="52"></button>
+</div>
+<div class="w cur" aria-live="polite"><h2 class="name">Gita Shorts</h2><p class="line">A verse of the Bhagavad Gita each day, told as a short narrated video.</p><a class="t" href="gita/">See Gita Shorts</a></div></section>
+<section id="apps" class="w apps"><h2>Six apps, each with something free every day</h2>
+<p>A subscription opens the rest of an app’s library. Prices are shown in the app before you pay.</p>
+<article class="row"><div class="id"><img src="assets/gita-icon.jpg" alt="" width="72" height="72"><div><h3>Gita Shorts</h3><p>Coming soon</p></div></div>
+<p class="line">A verse of the Bhagavad Gita each day, told as a short narrated video.</p>
+<div class="more"><p><strong>Free:</strong> one verse a day</p><div><a class="t" href="gita/" aria-label="Gita Shorts app page">App page</a><a class="t" href="gita/support/" aria-label="Gita Shorts support">Support</a></div></div></article>
+<article class="row"><div class="id"><img src="assets/parsha-icon.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>Parsha Daily</h3><p>Coming soon</p></div></div>
+<p class="line">The weekly Torah portion in Hebrew and English, a little each day before Shabbat.</p>
+<div class="more"><p><strong>Free:</strong> this week’s passage and today’s reading</p><div><a class="t" href="parsha/" aria-label="Parsha Daily app page">App page</a><a class="t" href="parsha/support/" aria-label="Parsha Daily support">Support</a></div></div></article>
+<article class="row"><div class="id"><img src="assets/chengyu-icon.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>Chengyu Tales <span lang="zh-Hans">成语故事</span></h3><p>Coming soon</p></div></div>
+<p class="line">Chinese idiom stories to share with your child, in Chinese and English with pinyin.</p>
+<div class="more"><p><strong>Free:</strong> one story a day</p><div><a class="t" href="chengyu/" aria-label="Chengyu Tales app page">App page</a><a class="t" href="chengyu/support/" aria-label="Chengyu Tales support">Support</a></div></div></article>
+<article class="row"><div class="id"><img src="assets/gospel-icon.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>Gospel Shorts</h3><p>Coming soon</p></div></div>
+<p class="line">The day’s Gospel and the rosary, read aloud over paintings in a Baroque style.</p>
+<div class="more"><p><strong>Free:</strong> all the text and one video a day</p></div></article>
+<article class="row"><div class="id"><img src="assets/guanyin-icon.jpg" alt="" width="72" height="72" loading="lazy"><div><h3 lang="zh-Hant">觀音日課</h3><p>Coming soon</p></div></div>
+<p class="line">Sutra passages and stories of Guanyin and Mazu, in Traditional Chinese.</p>
+<div class="more"><p><strong>Free:</strong> one passage a day</p><div><a class="t" href="guanyin/" aria-label="觀音日課 app page">App page</a><a class="t" href="guanyin/support/" aria-label="觀音日課 support">Support</a></div></div></article>
+<article class="row"><div class="id"><img src="assets/stoa-icon.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>Stoa &amp; Tao</h3><p>In the works</p></div></div>
+<p class="line">One short passage a day from the Stoics or the Tao Te Ching.</p>
+<div class="more"><p><strong>Free:</strong> one passage a day</p><div><a class="t" href="stoa/" aria-label="Stoa &amp; Tao app page">App page</a><a class="t" href="stoa/support/" aria-label="Stoa &amp; Tao support">Support</a></div></div></article>
+</section>
+<section class="inside" aria-label="Inside the apps">
+<div class="a"><div><h2>Read along as the voice tells it</h2><p>Chengyu Tales, with pinyin over every character</p></div><img src="assets/home/ph-chengyu.webp" width="660" height="1434" loading="lazy" alt="Chengyu Tales showing a man leaning over a boat, with the story’s Chinese text and pinyin below"></div>
+<div class="b"><div><h2>Listen while the words light up</h2><p>Parsha Daily, on the week of Shemot</p></div><img src="assets/home/ph-parsha.webp" width="660" height="1434" loading="lazy" alt="Parsha Daily playing the burning bush passage, with the spoken words highlighted"></div>
+</section>
+<section id="made" class="w made">
+<figure><img src="assets/home/coat.webp" width="810" height="1440" loading="lazy" alt="Cut-paper picture of Joseph’s coat of many colours lying over a stone well at dusk"><figcaption>“And he made him a coat of many colours.”<br><span>Genesis 37:3, Jewish Publication Society, 1917. From Parsha Daily.</span></figcaption></figure>
+<div><h2>How they’re made</h2>
+<h3>The words come from published editions</h3><p>Scripture and classical passages come from public-domain editions and translations, and the app names which one. Stories that we retell name the text they come from.</p>
+<h3>The pictures and voices are AI-generated</h3><p>We say so inside each app. Every app has its own art style, chosen for its tradition.</p>
+<h3>Checked by AI, not by clergy</h3><p>Passages go through AI editorial review against cited sources. No rabbi, priest, monk or scholar has endorsed the apps, so please learn with a teacher too.</p>
+<h3>No account, no ads, no tracking</h3><p>You don’t sign up, and your reading history stays on your phone.</p></div>
+</section>
+</main>
+<footer id="support"><div class="w help"><h2>Need help with an app?</h2><a class="t" href="mailto:support@sheungstudios.com">support@sheungstudios.com</a></div>
+<div class="w legal">
+<div><h3>Gita Shorts</h3><a class="t" href="gita/privacy/" aria-label="Gita Shorts privacy">Privacy</a><a class="t" href="gita/terms/" aria-label="Gita Shorts terms">Terms</a><a class="t" href="gita/support/" aria-label="Gita Shorts support">Support</a></div>
+<div><h3>Parsha Daily</h3><a class="t" href="parsha/privacy/" aria-label="Parsha Daily privacy">Privacy</a><a class="t" href="parsha/terms/" aria-label="Parsha Daily terms">Terms</a><a class="t" href="parsha/support/" aria-label="Parsha Daily support">Support</a></div>
+<div><h3>Chengyu Tales</h3><a class="t" href="chengyu/privacy/" aria-label="Chengyu Tales privacy">Privacy</a><a class="t" href="chengyu/terms/" aria-label="Chengyu Tales terms">Terms</a><a class="t" href="chengyu/support/" aria-label="Chengyu Tales support">Support</a></div>
+<div><h3 lang="zh-Hant">觀音日課</h3><a class="t" href="guanyin/privacy/" aria-label="觀音日課 privacy">Privacy</a><a class="t" href="guanyin/terms/" aria-label="觀音日課 terms">Terms</a><a class="t" href="guanyin/support/" aria-label="觀音日課 support">Support</a></div>
+<div><h3>Stoa &amp; Tao</h3><a class="t" href="stoa/privacy/" aria-label="Stoa &amp; Tao privacy">Privacy</a><a class="t" href="stoa/terms/" aria-label="Stoa &amp; Tao terms">Terms</a><a class="t" href="stoa/support/" aria-label="Stoa &amp; Tao support">Support</a></div>
+</div>
+<div class="w end"><span class="brand"><svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M1 6.5 8 3v17l-7 3.5zM9.5 3l7 3.5v17l-7-3.5zM18 6.5 25 3v17l-7 3.5z"/></svg>Sheung Studios</span><span>© 2027 Sheung Ventures Inc.</span></div></footer>
+<script type="application/json" id="apps-data">[{"name": "Gita Shorts", "lang": "", "line": "A verse of the Bhagavad Gita each day, told as a short narrated video.", "href": "gita/"}, {"name": "Parsha Daily", "lang": "", "line": "The weekly Torah portion in Hebrew and English, a little each day before Shabbat.", "href": "parsha/"}, {"name": "Chengyu Tales", "lang": "", "line": "Chinese idiom stories to share with your child, in Chinese and English with pinyin.", "href": "chengyu/"}, {"name": "Gospel Shorts", "lang": "", "line": "The day’s Gospel and the rosary, read aloud over paintings in a Baroque style.", "href": ""}, {"name": "觀音日課", "lang": "zh-Hant", "line": "Sutra passages and stories of Guanyin and Mazu, in Traditional Chinese.", "href": "guanyin/"}, {"name": "Stoa & Tao", "lang": "", "line": "One short passage a day from the Stoics or the Tao Te Ching.", "href": "stoa/"}]</script>
+<script>
+(function(){
+var apps=JSON.parse(document.getElementById('apps-data').textContent),folds=[].slice.call(document.querySelectorAll('.fold'));
+var name=document.querySelector('.cur .name'),line=document.querySelector('.cur .line'),link=document.querySelector('.cur a'),sel=0;
+function pick(i){
+if(i===sel)return;sel=i;var a=apps[i];
+folds.forEach(function(f,n){f.setAttribute('aria-pressed',n===i)});
+name.textContent=a.name;name.lang=a.lang||'en';line.textContent=a.line;
+link.hidden=!a.href;if(a.href){link.href=a.href;link.textContent='See '+a.name}
+}
+folds.forEach(function(f,i){
+f.addEventListener('click',function(){pick(i)});
+f.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pick(i)});
+});
+})();
+</script>
+</body>
+</html>

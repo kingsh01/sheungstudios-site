@@ -23,3 +23,8 @@ In the apps these go into `legal.termsURL`, `legal.privacyURL`, `legal.supportUR
 - Prices: Gita $39.99/yr (7-day trial) or $7.99/mo; Parsha Daily and Chengyu Tales $49.99/yr (7-day trial) or $7.99/mo; Stoa & Tao $39.99/yr (3-day trial) or $5.99/wk; 觀音日課 NT$1,490/yr (3-day trial) or NT$150/wk.
 
 If any of this changes (an analytics SDK, accounts, push notifications, new prices), update the pages before shipping.
+
+## Home page
+`home.py` holds the home page (copy, styles, script). Its images and fonts are in `assets/home/`; the fonts are open licensed (OFL) and served from this site. An app in `HOME_APPS` gets links only once it has pages in `build.py`.
+
+This repository is the source of truth. Publish by rebuilding and copying `dist/` over the repository root, then pushing `main`. Don't copy a `dist/` built from an older checkout: it would undo newer pages.

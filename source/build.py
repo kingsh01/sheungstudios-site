@@ -16,6 +16,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from home import home
+
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
@@ -872,21 +874,6 @@ APPS = [
     },
 ]
 
-INDEX = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apps</title><meta name="robots" content="noindex">
-<style>body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FAF8F4;color:#1E1C1A}
-main{max-width:34rem;margin:0 auto;padding:64px 20px}a{display:flex;align-items:center;gap:14px;padding:14px 0;color:inherit;text-decoration:none;border-bottom:1px solid #E6E1D8}
-img{width:44px;height:44px;border-radius:11px}@media (prefers-color-scheme:dark){body{background:#151515;color:#F4EEE5}a{border-color:#2F2C28}}</style></head>
-<body><main><h1 style="font-size:1.4rem;font-weight:600">Apps</h1>
-<a href="gita/"><img src="assets/gita-icon.jpg" alt="">Gita Shorts</a>
-<a href="guanyin/"><img src="assets/guanyin-icon.jpg" alt="">觀音日課</a>
-<a href="stoa/"><img src="assets/stoa-icon.jpg" alt="">Stoa & Tao</a>
-<a href="parsha/"><img src="assets/parsha-icon.jpg" alt="">Parsha Daily</a>
-<a href="chengyu/"><img src="assets/chengyu-icon.jpg" alt="">Chengyu Tales 成语故事</a>
-</main></body></html>
-"""
-
 NOT_FOUND = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found</title><style>body{font:17px/1.6 -apple-system,sans-serif;max-width:30rem;margin:15vh auto;padding:0 20px}</style></head>
 <body><h1>Page not found</h1><p><a href="/">Back to the apps</a></p></body></html>
@@ -910,7 +897,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "assets", DIST / "assets")
-    write(DIST / "index.html", INDEX)
+    write(DIST / "index.html", home({app["slug"] for app in APPS}, PUB, EMAIL))
     write(DIST / "404.html", NOT_FOUND)
     write(DIST / ".nojekyll", "")
     write(DIST / "CNAME", "sheungstudios.com\n")
