@@ -16,6 +16,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import gospel
 from home import home
 
 ROOT = Path(__file__).resolve().parent
@@ -431,7 +432,7 @@ def en_terms(app):
     body = f"""
 <article class="wrap prose">
 <h1>Terms of Use</h1>
-<p class="meta">{n} · Effective {SITE['effective_en']}</p>
+<p class="meta">{n} · Effective {app.get('effective', SITE['effective_en'])}</p>
 
 <p>These terms are an agreement between you and {PUB} (“we”, “us”) about your use of the {n} app. By downloading or using the app you agree to them. Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licensed Application End User License Agreement</a> also applies. If the two conflict, these terms apply to the extent the law allows.</p>
 
@@ -871,6 +872,19 @@ APPS = [
         "prices": {"annual": "$49.99", "monthly": "$7.99"}, "trial": "7-day",
         "children": "Chengyu Tales is made for parents to use with their children and is rated 4+. It does not ask for or collect personal information from anyone, children included: there are no accounts, ads, analytics or tracking. Subscriptions are bought by the Apple account holder through Apple, and the app shows parents the price and terms before any purchase. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.",
         "sources": "Each idiom names its classical source, such as Han Feizi or Zhuangzi. The classical texts are public domain; translations and retellings are written for Chengyu Tales.",
+    },
+    {
+        "slug": "gospel", "name": "Gospel Shorts", "lang": "en", "t": EN_T, "css": gospel.CSS, "theme_color": "#FAF5E9",
+        "effective": "1 January 2027", "art_alt": "Painting of a bearded man handing bread to a kneeling girl by the light of an oil lamp",
+        "landing": lambda app: gospel.landing(app, page), "privacy": lambda app: gospel.privacy(app, page, PUB, MAIL),
+        "terms": en_terms, "support": lambda app: gospel.support(app, page, MAIL),
+        "what": "offers passages from the Gospels and the mysteries of the rosary to read, and short narrated videos of them.",
+        "review": "The art is AI-generated, and the videos use AI-generated voice and background sound. Passages go through AI editorial review with sources cited. They are not reviewed or endorsed by a priest, teacher or other religious authority, and they may contain mistakes.",
+        "advice": "The app is for prayer, reading and reflection. It is independent of the Catholic Church and does not speak for it. For guidance, please speak with a priest or a qualified teacher.",
+        "free": "Without a subscription you can read every passage and watch one video a day.",
+        "unlock": "narrated library of Gospel and rosary videos",
+        "prices": {"annual": "$39.99", "monthly": "$7.99"}, "trial": "7-day",
+        "sources": "The Douay-Rheims Bible, revised by Richard Challoner. Its wording differs from what you hear at Mass. We added the headings and marked omitted verses with […].",
     },
 ]
 
