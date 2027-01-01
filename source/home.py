@@ -15,7 +15,7 @@ HOME_APPS = [
     ("gita", "Gita Shorts", "", "", "A verse of the Bhagavad Gita each day, told as a short narrated video.", "one verse a day", "Coming soon", "46% 30%"),
     ("parsha", "Parsha Daily", "", "", "The weekly Torah portion in Hebrew and English, a little each day before Shabbat.", "this week’s passage and today’s reading", "Coming soon", "50% 20%"),
     ("chengyu", "Chengyu Tales", "", "成语故事", "Chinese idiom stories to share with your child, in Chinese and English with pinyin.", "one story a day", "Coming soon", "52% 30%"),
-    ("gospel", "Gospel Shorts", "", "", "The day’s Gospel and the rosary, read aloud over paintings in a Baroque style.", "all the text and one video a day", "Coming soon", "40% 20%"),
+    ("gospel", "Gospel Shorts", "", "", "Gospel passages and the rosary, read aloud over art in a Baroque style.", "all the text and one video a day", "Coming soon", "40% 20%"),
     ("guanyin", "觀音日課", "zh-Hant", "", "Sutra passages and stories of Guanyin and Mazu, in Traditional Chinese.", "one passage a day", "Coming soon", "92% 30%"),
     ("stoa", "Stoa & Tao", "", "", "One short passage a day from the Stoics or the Tao Te Ching.", "one passage a day", "In the works", "45% 30%"),
 ]
